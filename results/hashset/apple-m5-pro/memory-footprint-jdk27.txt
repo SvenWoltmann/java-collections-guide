@@ -1,0 +1,91 @@
+JDK 27+35-2325, -Xmx2g
+== HashSet, filled with add() (size: 1000000)
+java.util.HashSet                            1 instances           16 bytes
+java.util.HashMap                            2 instances           80 bytes
+[Ljava.util.HashMap$Node;                    2 instances    8,392,736 bytes
+java.util.HashMap$Node               1,000,694 instances   24,016,656 bytes
+[Ljava.lang.Object;                          1 instances           56 bytes
+total                                                      32,409,544 bytes = 32.4 bytes per element
+== LinkedHashSet, filled with add() (size: 1000000)
+java.util.HashMap                            1 instances           40 bytes
+[Ljava.util.HashMap$Node;                    2 instances    8,392,736 bytes
+java.util.HashMap$Node                     749 instances       17,976 bytes
+java.util.LinkedHashSet                      1 instances           16 bytes
+java.util.LinkedHashMap                      1 instances           56 bytes
+java.util.LinkedHashMap$Entry        1,000,000 instances   32,000,000 bytes
+total                                                      40,410,824 bytes = 40.4 bytes per element
+== TreeSet, filled with add() (size: 1000000)
+java.util.HashMap                            1 instances           40 bytes
+[Ljava.util.HashMap$Node;                    1 instances        4,112 bytes
+java.util.HashMap$Node                     751 instances       18,024 bytes
+java.util.TreeSet                            1 instances           16 bytes
+java.util.TreeMap                            1 instances           48 bytes
+java.util.TreeMap$Entry              1,000,000 instances   32,000,000 bytes
+total                                                      32,022,240 bytes = 32.0 bytes per element
+== Set.copyOf() (size: 1000000)
+java.util.HashMap                            1 instances           40 bytes
+[Ljava.util.HashMap$Node;                    1 instances        4,112 bytes
+java.util.HashMap$Node                     753 instances       18,072 bytes
+java.util.ImmutableCollections$SetN          1 instances           16 bytes
+[Ljava.lang.Object;                          1 instances    8,000,016 bytes
+total                                                       8,022,256 bytes = 8.0 bytes per element
+== ArrayList, filled with add() (size: 1000000)
+java.util.HashMap                            1 instances           40 bytes
+[Ljava.util.HashMap$Node;                    1 instances        4,112 bytes
+java.util.HashMap$Node                     754 instances       18,096 bytes
+java.util.ArrayList                          1 instances           24 bytes
+[Ljava.lang.Object;                          1 instances    4,861,960 bytes
+total                                                       4,884,232 bytes = 4.9 bytes per element
+== ArrayList, copy constructor (size: 1000000)
+java.util.HashMap                            1 instances           40 bytes
+[Ljava.util.HashMap$Node;                    1 instances        4,112 bytes
+java.util.HashMap$Node                     755 instances       18,120 bytes
+java.util.ArrayList                          1 instances           24 bytes
+[Ljava.lang.Object;                          1 instances    4,000,016 bytes
+total                                                       4,022,312 bytes = 4.0 bytes per element
+
+JDK 27+35-2325, -Xmx2g -XX:-UseCompactObjectHeaders
+== HashSet, filled with add() (size: 1000000)
+java.util.HashSet                            1 instances           16 bytes
+java.util.HashMap                            2 instances           96 bytes
+[Ljava.util.HashMap$Node;                    2 instances    8,392,736 bytes
+java.util.HashMap$Node               1,000,693 instances   32,022,176 bytes
+[Ljava.lang.Object;                          1 instances           56 bytes
+total                                                      40,415,080 bytes = 40.4 bytes per element
+== LinkedHashSet, filled with add() (size: 1000000)
+java.util.HashMap                            1 instances           48 bytes
+[Ljava.util.HashMap$Node;                    2 instances    8,392,736 bytes
+java.util.HashMap$Node                     748 instances       23,936 bytes
+java.util.LinkedHashSet                      1 instances           16 bytes
+java.util.LinkedHashMap                      1 instances           64 bytes
+java.util.LinkedHashMap$Entry        1,000,000 instances   40,000,000 bytes
+total                                                      48,416,800 bytes = 48.4 bytes per element
+== TreeSet, filled with add() (size: 1000000)
+java.util.HashMap                            1 instances           48 bytes
+[Ljava.util.HashMap$Node;                    1 instances        4,112 bytes
+java.util.HashMap$Node                     750 instances       24,000 bytes
+java.util.TreeSet                            1 instances           16 bytes
+java.util.TreeMap                            1 instances           48 bytes
+java.util.TreeMap$Entry              1,000,000 instances   40,000,000 bytes
+total                                                      40,028,224 bytes = 40.0 bytes per element
+== Set.copyOf() (size: 1000000)
+java.util.HashMap                            1 instances           48 bytes
+[Ljava.util.HashMap$Node;                    1 instances        4,112 bytes
+java.util.HashMap$Node                     752 instances       24,064 bytes
+java.util.ImmutableCollections$SetN          1 instances           24 bytes
+[Ljava.lang.Object;                          1 instances    8,000,016 bytes
+total                                                       8,028,264 bytes = 8.0 bytes per element
+== ArrayList, filled with add() (size: 1000000)
+java.util.HashMap                            1 instances           48 bytes
+[Ljava.util.HashMap$Node;                    1 instances        4,112 bytes
+java.util.HashMap$Node                     753 instances       24,096 bytes
+java.util.ArrayList                          1 instances           24 bytes
+[Ljava.lang.Object;                          1 instances    4,861,968 bytes
+total                                                       4,890,248 bytes = 4.9 bytes per element
+== ArrayList, copy constructor (size: 1000000)
+java.util.HashMap                            1 instances           48 bytes
+[Ljava.util.HashMap$Node;                    1 instances        4,112 bytes
+java.util.HashMap$Node                     754 instances       24,128 bytes
+java.util.ArrayList                          1 instances           24 bytes
+[Ljava.lang.Object;                          1 instances    4,000,016 bytes
+total                                                       4,028,328 bytes = 4.0 bytes per element

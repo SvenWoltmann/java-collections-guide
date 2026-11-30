@@ -161,6 +161,19 @@ java -jar target/benchmarks.jar eu.happycoders.collections.hashmap.benchmark
 
 The run takes about 35 minutes. The results are in `results/hashmap/<machine>/`.
 
+The JMH benchmarks for the `HashSet` are in `eu.happycoders.collections.hashset.benchmark`:
+
+* `ContainsBenchmark` – `contains()` on a `HashSet` and on an `ArrayList` with 2 to 100,000 elements, for an element the collection contains and for one it does not contain; strings and integers, numbered consecutively and scattered
+* `ContainsFreshStringBenchmark` – the same for an existing string that is created for every call, so that the `HashSet` has to compute its hash code each time
+* `RemoveAllBenchmark` – `removeAll()` on a `HashSet` with a list that holds one element fewer than the set, with a list that holds as many, and with a second `HashSet`
+* `MemoryFootprint` – not JMH: bytes per element of a `HashSet`, a `LinkedHashSet`, a `TreeSet`, a set from `Set.copyOf()` and an `ArrayList`, from a class histogram (the command is in the class comment)
+
+```
+java -jar target/benchmarks.jar eu.happycoders.collections.hashset.benchmark
+```
+
+The run takes about 50 minutes. The results are in `results/hashset/<machine>/`; `jmh-jdk27-contains.json` holds the consecutively numbered elements, `jmh-jdk27-contains-random.json` the scattered ones.
+
 
 <!-- happycoders-resources:start -->
 <!-- Generated from happycoders-website-astro/data/github-readme by scripts/content/sync-github-readmes.mjs. Edit there, not here. -->
