@@ -165,6 +165,8 @@ The JMH benchmarks for the `HashSet` are in `eu.happycoders.collections.hashset.
 
 * `ContainsBenchmark` – `contains()` on a `HashSet` and on an `ArrayList` with 2 to 100,000 elements, for an element the collection contains and for one it does not contain; strings and integers, numbered consecutively and scattered
 * `ContainsFreshStringBenchmark` – the same for an existing string that is created for every call, so that the `HashSet` has to compute its hash code each time
+* `ContainsBucketsBenchmark` – `contains()` on a `HashSet` whose looked-up elements either share their bucket with another element or have it to themselves, with the lookups in random or in repeating order
+* `ListScanLayoutBenchmark` – `contains()` for a missing string on an `ArrayList` with 1,000 to 100,000 strings of equal or mixed length, with the strings in creation order, densely packed, after a garbage collection, and shuffled
 * `RemoveAllBenchmark` – `removeAll()` on a `HashSet` with a list that holds one element fewer than the set, with a list that holds as many, and with a second `HashSet`
 * `MemoryFootprint` – not JMH: bytes per element of a `HashSet`, a `LinkedHashSet`, a `TreeSet`, a set from `Set.copyOf()` and an `ArrayList`, from a class histogram (the command is in the class comment)
 
@@ -172,7 +174,7 @@ The JMH benchmarks for the `HashSet` are in `eu.happycoders.collections.hashset.
 java -jar target/benchmarks.jar eu.happycoders.collections.hashset.benchmark
 ```
 
-The run takes about 50 minutes. The results are in `results/hashset/<machine>/`; `jmh-jdk27-contains.json` holds the consecutively numbered elements, `jmh-jdk27-contains-random.json` the scattered ones.
+The run takes about 75 minutes. The results are in `results/hashset/<machine>/`; `jmh-jdk27-contains.json` holds the consecutively numbered elements, `jmh-jdk27-contains-random.json` the scattered ones, and `jmh-jdk27-contains-size.json` the `HashSet` with 1,000 to 4,000,000 consecutively numbered integers (`ContainsBenchmark.hashSet -p elementType=INTEGER -p size=1000,4000,16000,64000,250000,1000000,4000000`).
 
 
 <!-- happycoders-resources:start -->
