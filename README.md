@@ -174,7 +174,7 @@ The JMH benchmarks for the `HashSet` are in `eu.happycoders.collections.hashset.
 java -jar target/benchmarks.jar eu.happycoders.collections.hashset.benchmark
 ```
 
-The run takes about 75 minutes. The results are in `results/hashset/<machine>/`; `jmh-jdk27-contains.json` holds the consecutively numbered elements, `jmh-jdk27-contains-random.json` the scattered ones, and `jmh-jdk27-contains-size.json` the `HashSet` with 1,000 to 4,000,000 consecutively numbered integers (`ContainsBenchmark.hashSet -p elementType=INTEGER -p size=1000,4000,16000,64000,250000,1000000,4000000`).
+The run takes about 75 minutes. The results are in `results/hashset/<machine>/`; `jmh-jdk27-contains.json` holds the consecutively numbered elements, `jmh-jdk27-contains-random.json` the scattered ones, and `jmh-jdk27-contains-size.json` the `HashSet` with 1,000 to 4,000,000 consecutively numbered integers (`ContainsBenchmark.hashSet -p elementType=INTEGER -p size=1000,4000,16000,64000,250000,1000000,4000000`). `jmh-jdk27-contains-fresh-string-5forks.json` repeats the fresh-string lookups for 2 to 16 elements with five forks (`-f 5`), because the iterations of the list search spread widely.
 
 
 <!-- happycoders-resources:start -->
