@@ -40,6 +40,7 @@ public class Ch4Creating {
     System.out.println("== Copy");
     Set<String> original = new HashSet<>(List.of("to", "be", "or", "not"));
     Set<String> copy = new HashSet<>(original);
+    original.add("that");
     copy.remove("or");
     System.out.println(original);
     System.out.println(copy);
