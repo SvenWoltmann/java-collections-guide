@@ -5,6 +5,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public class Ch11Iterating {
 
@@ -24,13 +25,16 @@ public class Ch11Iterating {
     System.out.println("== Iterator");
     Iterator<String> iterator = words.iterator();
     while (iterator.hasNext()) {
-      System.out.print(iterator.next().length() + " ");
+      System.out.print(iterator.next());
+      if (iterator.hasNext()) {
+        System.out.print(" / ");
+      }
     }
     System.out.println();
 
     System.out.println("== Stream");
-    int letters = words.stream().mapToInt(String::length).sum();
-    System.out.println(letters);
+    String joined = words.stream().collect(Collectors.joining(", "));
+    System.out.println(joined);
 
     System.out.println("== remove() in a for-each loop");
     Set<String> shortWords =
