@@ -1,0 +1,101 @@
+JDK 27+35-2325, -Xmx2g
+== HashMap, filled with put() (size: 1000000)
+java.util.HashMap                                                2 instances           80 bytes
+[Ljava.util.HashMap$Node;                                        2 instances    8,392,736 bytes
+java.util.HashMap$Node                                   1,000,694 instances   24,016,656 bytes
+[Ljava.lang.Object;                                              1 instances           56 bytes
+[Ljava.util.concurrent.ConcurrentHashMap$Node;                   0 instances          128 bytes
+java.util.concurrent.ConcurrentHashMap$Node                      4 instances           96 bytes
+total                                                                          32,409,752 bytes = 32.4 bytes per entry
+== LinkedHashMap, filled with put() (size: 1000000)
+java.util.HashMap                                                1 instances           40 bytes
+[Ljava.util.HashMap$Node;                                        2 instances    8,392,736 bytes
+java.util.HashMap$Node                                         749 instances       17,976 bytes
+java.util.LinkedHashMap                                          1 instances           56 bytes
+java.util.LinkedHashMap$Entry                            1,000,000 instances   32,000,000 bytes
+java.util.concurrent.ConcurrentHashMap$Node                      1 instances           24 bytes
+total                                                                          40,410,832 bytes = 40.4 bytes per entry
+== TreeMap, filled with put() (size: 1000000)
+java.util.HashMap                                                1 instances           40 bytes
+[Ljava.util.HashMap$Node;                                        1 instances        4,112 bytes
+java.util.HashMap$Node                                         750 instances       18,000 bytes
+java.util.TreeMap                                                1 instances           48 bytes
+java.util.TreeMap$Entry                                  1,000,000 instances   32,000,000 bytes
+java.util.concurrent.ConcurrentHashMap$Node                      1 instances           24 bytes
+total                                                                          32,022,224 bytes = 32.0 bytes per entry
+== Map.copyOf() (size: 1000000)
+java.util.HashMap                                                1 instances           40 bytes
+[Ljava.util.HashMap$Node;                                        1 instances        4,112 bytes
+java.util.HashMap$Node                                         751 instances       18,024 bytes
+java.util.ImmutableCollections$MapN                              1 instances           24 bytes
+[Ljava.lang.Object;                                              1 instances   16,000,016 bytes
+total                                                                          16,022,216 bytes = 16.0 bytes per entry
+== ConcurrentHashMap, filled with put() (size: 1000000)
+java.util.HashMap                                                1 instances           40 bytes
+[Ljava.util.HashMap$Node;                                        1 instances        4,112 bytes
+java.util.HashMap$Node                                         752 instances       18,048 bytes
+java.util.concurrent.ConcurrentHashMap                           1 instances           64 bytes
+[Ljava.util.concurrent.ConcurrentHashMap$Node;                   1 instances    8,388,624 bytes
+java.util.concurrent.ConcurrentHashMap$Node              1,000,001 instances   24,000,024 bytes
+total                                                                          32,410,912 bytes = 32.4 bytes per entry
+== ConcurrentSkipListMap, filled with put() (size: 1000000)
+java.util.HashMap                                                1 instances           40 bytes
+[Ljava.util.HashMap$Node;                                        1 instances        4,112 bytes
+java.util.HashMap$Node                                         753 instances       18,072 bytes
+java.util.concurrent.ConcurrentHashMap$Node                     32 instances          768 bytes
+java.util.concurrent.ConcurrentSkipListMap                       1 instances           48 bytes
+java.util.concurrent.ConcurrentSkipListMap$Node          1,000,001 instances   24,000,024 bytes
+java.util.concurrent.ConcurrentSkipListMap$Index           499,383 instances   11,985,192 bytes
+java.util.concurrent.atomic.LongAdder                            1 instances           24 bytes
+total                                                                          36,008,280 bytes = 36.0 bytes per entry
+
+JDK 27+35-2325, -Xmx2g -XX:-UseCompactObjectHeaders
+== HashMap, filled with put() (size: 1000000)
+java.util.HashMap                                                2 instances           96 bytes
+[Ljava.util.HashMap$Node;                                        2 instances    8,392,736 bytes
+java.util.HashMap$Node                                   1,000,693 instances   32,022,176 bytes
+[Ljava.lang.Object;                                              1 instances           56 bytes
+[Ljava.util.concurrent.ConcurrentHashMap$Node;                   0 instances          128 bytes
+java.util.concurrent.ConcurrentHashMap$Node                      4 instances          128 bytes
+total                                                                          40,415,320 bytes = 40.4 bytes per entry
+== LinkedHashMap, filled with put() (size: 1000000)
+java.util.HashMap                                                1 instances           48 bytes
+[Ljava.util.HashMap$Node;                                        2 instances    8,392,736 bytes
+java.util.HashMap$Node                                         748 instances       23,936 bytes
+java.util.LinkedHashMap                                          1 instances           64 bytes
+java.util.LinkedHashMap$Entry                            1,000,000 instances   40,000,000 bytes
+java.util.concurrent.ConcurrentHashMap$Node                      1 instances           32 bytes
+total                                                                          48,416,816 bytes = 48.4 bytes per entry
+== TreeMap, filled with put() (size: 1000000)
+java.util.HashMap                                                1 instances           48 bytes
+[Ljava.util.HashMap$Node;                                        1 instances        4,112 bytes
+java.util.HashMap$Node                                         749 instances       23,968 bytes
+java.util.TreeMap                                                1 instances           48 bytes
+java.util.TreeMap$Entry                                  1,000,000 instances   40,000,000 bytes
+java.util.concurrent.ConcurrentHashMap$Node                      1 instances           32 bytes
+total                                                                          40,028,208 bytes = 40.0 bytes per entry
+== Map.copyOf() (size: 1000000)
+java.util.HashMap                                                1 instances           48 bytes
+[Ljava.util.HashMap$Node;                                        1 instances        4,112 bytes
+java.util.HashMap$Node                                         750 instances       24,000 bytes
+java.util.ImmutableCollections$MapN                              1 instances           32 bytes
+[Ljava.lang.Object;                                              1 instances   16,000,016 bytes
+total                                                                          16,028,208 bytes = 16.0 bytes per entry
+== ConcurrentHashMap, filled with put() (size: 1000000)
+java.util.HashMap                                                1 instances           48 bytes
+[Ljava.util.HashMap$Node;                                        1 instances        4,112 bytes
+java.util.HashMap$Node                                         751 instances       24,032 bytes
+java.util.concurrent.ConcurrentHashMap                           1 instances           64 bytes
+[Ljava.util.concurrent.ConcurrentHashMap$Node;                   1 instances    8,388,624 bytes
+java.util.concurrent.ConcurrentHashMap$Node              1,000,001 instances   32,000,032 bytes
+total                                                                          40,416,912 bytes = 40.4 bytes per entry
+== ConcurrentSkipListMap, filled with put() (size: 1000000)
+java.util.HashMap                                                1 instances           48 bytes
+[Ljava.util.HashMap$Node;                                        1 instances        4,112 bytes
+java.util.HashMap$Node                                         752 instances       24,064 bytes
+java.util.concurrent.ConcurrentHashMap$Node                     32 instances        1,024 bytes
+java.util.concurrent.ConcurrentSkipListMap                       1 instances           48 bytes
+java.util.concurrent.ConcurrentSkipListMap$Node          1,000,001 instances   24,000,024 bytes
+java.util.concurrent.ConcurrentSkipListMap$Index           503,741 instances   12,089,784 bytes
+java.util.concurrent.atomic.LongAdder                            1 instances           32 bytes
+total                                                                          36,119,136 bytes = 36.1 bytes per entry
